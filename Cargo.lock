@@ -1775,7 +1775,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-livewire"
-version = "0.0.0"
+version = "0.3.0"
 dependencies = [
  "base64",
  "futures-util",
@@ -1793,7 +1793,7 @@ dependencies = [
 
 [[package]]
 name = "laravel-rust-livewire-macros"
-version = "0.0.0"
+version = "0.3.0"
 dependencies = [
  "proc-macro2",
  "quote",
