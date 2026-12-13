@@ -1,0 +1,5 @@
+<form wire:submit="save">
+    <input wire:model="title">
+    {% if error("title") %}<span class="error">{{ error("title") }}</span>{% endif %}
+    <span>Errors: {{ errors|length }}</span>
+</form>

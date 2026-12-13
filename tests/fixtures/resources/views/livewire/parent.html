@@ -1,0 +1,5 @@
+<div>
+    <h2>Parent {{ label }}</h2>
+    {{ livewire("counter", count=parent_count) }}
+    {% for id in items %}{{ livewire("item", key="item-" ~ id, label=id) }}{% endfor %}
+</div>
