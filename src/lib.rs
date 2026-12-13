@@ -49,6 +49,7 @@
 //! ```
 
 mod assets;
+pub mod commands;
 mod component;
 mod config;
 mod handlers;
@@ -89,8 +90,9 @@ pub use wire::{Event, Wire};
 /// })
 /// ```
 ///
-/// It registers the update, script, and upload endpoints, the template functions, and the `web`
-/// middleware that mounts components in pages and injects Livewire's assets.
+/// It registers the update, script, and upload endpoints, the template functions, the `web`
+/// middleware that mounts components in pages and injects Livewire's assets, and the
+/// `make:livewire` command.
 #[derive(Debug, Clone, Default)]
 pub struct Livewire {
     components: Vec<Definition>,
@@ -189,6 +191,8 @@ impl ServiceProvider for Livewire {
         app.middleware().web(move |web| {
             web.append(middleware);
         });
+
+        app.commands().add::<commands::MakeLivewire>();
     }
 }
 
