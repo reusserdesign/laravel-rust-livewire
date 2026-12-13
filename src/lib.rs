@@ -58,6 +58,7 @@ mod manager;
 mod render;
 mod snapshot;
 mod state;
+mod uploads;
 mod views;
 mod wire;
 
@@ -77,6 +78,7 @@ pub use manager::{
 };
 pub use render::{Render, template, view};
 pub use snapshot::{CorruptPayload, PayloadLimit};
+pub use uploads::{TemporaryUpload, preview_file, upload_file};
 pub use wire::{Event, Wire};
 
 /// The Livewire service provider, and the components it registers. Install it in `src/app.rs`:
@@ -87,7 +89,7 @@ pub use wire::{Event, Wire};
 /// })
 /// ```
 ///
-/// It registers the update and script endpoints, the template functions, and the `web`
+/// It registers the update, script, and upload endpoints, the template functions, and the `web`
 /// middleware that mounts components in pages and injects Livewire's assets.
 #[derive(Debug, Clone, Default)]
 pub struct Livewire {
@@ -164,8 +166,20 @@ impl ServiceProvider for Livewire {
         });
 
         let prefix = config.prefix.clone();
+        let upload_limit = usize::try_from(
+            config
+                .uploads
+                .max_size
+                .saturating_mul(1024 * 10)
+                .saturating_add(1 << 20),
+        )
+        .unwrap_or(usize::MAX);
         app.routing().web(move |route| {
             route.post(&format!("{prefix}/update"), update);
+            route
+                .post(&format!("{prefix}/upload-file"), upload_file)
+                .middleware(laravel::http::middleware::LimitUploads::bytes(upload_limit));
+            route.get(&format!("{prefix}/preview-file/{{filename}}"), preview_file);
             if testing {
                 route.post(&format!("{prefix}/testing/mount"), testing_mount);
             }

@@ -440,6 +440,10 @@ impl LivewireManager {
             if component.locked().contains(&property) {
                 return Err(LockedProperty { property }.into());
             }
+            if crate::uploads::mentions_upload(&value) {
+                // Only the server names temporary uploads, through the upload steps.
+                return Err(CorruptPayload.into());
+            }
             self.update_property(component, wire, request, &segments, value).await?;
             finished.push(segments);
         }
@@ -469,7 +473,7 @@ impl LivewireManager {
         hooks
     }
 
-    async fn update_property(
+    pub(crate) async fn update_property(
         &self,
         component: &mut Component,
         wire: &mut Wire,
@@ -530,7 +534,7 @@ impl LivewireManager {
         Ok(())
     }
 
-    async fn finish_update(
+    pub(crate) async fn finish_update(
         &self,
         component: &mut Component,
         wire: &mut Wire,
@@ -583,7 +587,7 @@ impl LivewireManager {
         let mut returns = Vec::with_capacity(calls.len());
         for call in calls {
             let flagged = call.metadata.get("renderless").and_then(Value::as_bool) == Some(true);
-            if !(flagged || component.renderless(&call.method)) {
+            if !(flagged || call.method == "_startUpload" || component.renderless(&call.method)) {
                 renderless = false;
             }
             let result = self.call(component, wire, request, call).await;
@@ -639,6 +643,11 @@ impl LivewireManager {
             "__lazyLoad" => {
                 self.lazy_load(component, wire, request, &call.params).await?;
                 return Ok(Value::Null);
+            }
+            "_startUpload" | "_finishUpload" | "_uploadErrored" | "_removeUpload" => {
+                return self
+                    .upload_action(component, wire, request, &call.method, &call.params)
+                    .await;
             }
             _ => {}
         }
