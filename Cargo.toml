@@ -1,0 +1,39 @@
+[package]
+name = "laravel-rust-livewire"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.99"
+description = "Full-stack components for Laravel for Rust, after Laravel Livewire: Rust structs kept in sync with the browser by the official livewire.js client over Livewire's wire protocol."
+license = "MIT"
+readme = "README.md"
+keywords = ["laravel", "livewire", "components", "html", "web"]
+categories = ["web-programming"]
+repository = "https://github.com/reusserdesign/laravel-rust-livewire"
+exclude = ["/.github", "/tests"]
+
+[workspace]
+members = ["macros"]
+
+[lib]
+name = "livewire"
+path = "src/lib.rs"
+
+[features]
+# `livewire::testing`, after `Livewire::test()`. Enable it in dev-dependencies.
+testing = []
+
+[dependencies]
+laravel-rust = { version = "0.3", default-features = false, features = ["minijinja"] }
+livewire-macros = { package = "laravel-rust-livewire-macros", version = "=0.0.0", path = "macros" }
+base64 = "0.23"
+futures-util = { version = "0.3", default-features = false }
+hmac = "0.13"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.11"
+subtle = "2.6"
+tracing = "0.1"
+
+[dev-dependencies]
+laravel-rust-livewire = { path = ".", features = ["testing"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread"] }

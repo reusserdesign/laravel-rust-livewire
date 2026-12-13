@@ -1,0 +1,20 @@
+[package]
+name = "laravel-rust-livewire-macros"
+version = "0.0.0"
+edition = "2024"
+rust-version = "1.99"
+description = "The procedural macros of laravel-rust-livewire: #[livewire::component] and #[derive(Properties)]."
+license = "MIT"
+readme = "../README.md"
+keywords = ["laravel", "livewire", "macros"]
+categories = ["web-programming"]
+repository = "https://github.com/reusserdesign/laravel-rust-livewire"
+
+[lib]
+name = "livewire_macros"
+proc-macro = true
+
+[dependencies]
+proc-macro2 = "1"
+quote = "1"
+syn = { version = "2", features = ["full", "extra-traits"] }
