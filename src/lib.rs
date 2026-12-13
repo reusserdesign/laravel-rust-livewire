@@ -63,6 +63,9 @@ mod uploads;
 mod views;
 mod wire;
 
+#[cfg(feature = "testing")]
+pub mod testing;
+
 use laravel::config::{Config, Env};
 use laravel::container::Registrar;
 use laravel::foundation::ServiceProvider;
