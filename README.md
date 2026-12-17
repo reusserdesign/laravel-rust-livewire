@@ -15,7 +15,7 @@ serde = { version = "1", features = ["derive"] }
 laravel-rust-livewire = { version = "0.3", features = ["testing"] }
 ```
 
-The crate imports as `livewire`. It needs `laravel-rust` 0.3 with its `minijinja` feature (on by default) and Rust 1.99.
+The crate imports as `livewire`. It needs `laravel-rust` 0.4 with its `minijinja` feature (on by default) and Rust 1.99.
 
 Write a component: a struct whose serde fields are its properties, and an `impl` block marked `#[livewire::component]` whose `pub` methods are its actions.
 
