@@ -8,11 +8,11 @@ The package speaks Livewire's own wire protocol (signed snapshots, the update en
 
 ```toml
 [dependencies]
-laravel-rust-livewire = "0.4"
+laravel-rust-livewire = "0.5"
 serde = { version = "1", features = ["derive"] }
 
 [dev-dependencies]
-laravel-rust-livewire = { version = "0.4", features = ["testing"] }
+laravel-rust-livewire = { version = "0.5", features = ["testing"] }
 ```
 
 The crate imports as `livewire`. It needs `laravel-rust` 0.5 with its `minijinja` feature (on by default) and Rust 1.99.
